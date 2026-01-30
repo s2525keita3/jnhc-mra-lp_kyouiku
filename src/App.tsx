@@ -1,49 +1,96 @@
 import { lazy, Suspense } from 'react';
 
-// React / Library imports
-import { ProgressBar, Header, Footer, StickyCta } from '@/components/layout';
-import { LegalDocuments } from '@/components/legal';
+// Layout Components
+import { Header, Footer, StickyCta } from '@/components/layout';
 
-// Sections (Lazy loaded)
+// Sections (Lazy loaded for performance)
 const Hero = lazy(() => import('@/components/sections').then(m => ({ default: m.Hero })));
 const Problem = lazy(() => import('@/components/sections').then(m => ({ default: m.Problem })));
-const Weapons = lazy(() => import('@/components/sections').then(m => ({ default: m.Weapons })));
-const Profile = lazy(() => import('@/components/sections').then(m => ({ default: m.Profile })));
-const Pricing = lazy(() => import('@/components/sections').then(m => ({ default: m.Pricing })));
+const Solution = lazy(() => import('@/components/sections').then(m => ({ default: m.Solution })));
+const ROI = lazy(() => import('@/components/sections').then(m => ({ default: m.ROI })));
+const Curriculum = lazy(() => import('@/components/sections').then(m => ({ default: m.Curriculum })));
+const Features = lazy(() => import('@/components/sections').then(m => ({ default: m.Features })));
+const Testimonials = lazy(() => import('@/components/sections').then(m => ({ default: m.Testimonials })));
+const TargetAudience = lazy(() => import('@/components/sections').then(m => ({ default: m.TargetAudience })));
+const Flow = lazy(() => import('@/components/sections').then(m => ({ default: m.Flow })));
 const FAQ = lazy(() => import('@/components/sections').then(m => ({ default: m.FAQ })));
+const Contact = lazy(() => import('@/components/sections').then(m => ({ default: m.Contact })));
 const Closing = lazy(() => import('@/components/sections').then(m => ({ default: m.Closing })));
+
+// Loading fallback
+const SectionFallback = ({ height = 'h-96' }: { height?: string }) => (
+  <div className={`${height} flex items-center justify-center`}>
+    <div className="w-8 h-8 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 
 function App() {
   return (
-    <div className="min-h-screen bg-white text-text-primary font-sans selection:bg-baum-500 selection:text-white">
-      <ProgressBar />
+    <div className="min-h-screen bg-white text-text-primary font-sans selection:bg-primary-500 selection:text-white">
       <Header />
-      
+
       <main>
-        <Suspense fallback={<div className="h-screen" />}>
+        {/* Hero - ファーストビュー */}
+        <Suspense fallback={<SectionFallback height="h-screen" />}>
           <Hero />
         </Suspense>
-        <Suspense fallback={<div className="h-96" />}>
+
+        {/* 問題提起 */}
+        <Suspense fallback={<SectionFallback />}>
           <Problem />
         </Suspense>
-        <Suspense fallback={<div className="h-96" />}>
-          <Weapons />
+
+        {/* 解決策 */}
+        <Suspense fallback={<SectionFallback />}>
+          <Solution />
         </Suspense>
-        <Suspense fallback={<div className="h-96" />}>
-          <Pricing />
+
+        {/* ROI - 価格納得セクション */}
+        <Suspense fallback={<SectionFallback />}>
+          <ROI />
         </Suspense>
-        <Suspense fallback={<div className="h-96" />}>
-          <Profile />
+
+        {/* カリキュラム */}
+        <Suspense fallback={<SectionFallback />}>
+          <Curriculum />
         </Suspense>
-        <Suspense fallback={<div className="h-96" />}>
+
+        {/* 特徴 */}
+        <Suspense fallback={<SectionFallback />}>
+          <Features />
+        </Suspense>
+
+        {/* 参加者の声 */}
+        <Suspense fallback={<SectionFallback />}>
+          <Testimonials />
+        </Suspense>
+
+        {/* 向いている/向いていない */}
+        <Suspense fallback={<SectionFallback />}>
+          <TargetAudience />
+        </Suspense>
+
+        {/* 申込〜実施の流れ */}
+        <Suspense fallback={<SectionFallback />}>
+          <Flow />
+        </Suspense>
+
+        {/* FAQ */}
+        <Suspense fallback={<SectionFallback />}>
           <FAQ />
         </Suspense>
-        <Suspense fallback={<div className="h-96" />}>
+
+        {/* お申し込みフォーム */}
+        <Suspense fallback={<SectionFallback />}>
+          <Contact />
+        </Suspense>
+
+        {/* 最終CTA */}
+        <Suspense fallback={<SectionFallback />}>
           <Closing />
         </Suspense>
       </main>
 
-      <LegalDocuments />
       <Footer />
       <StickyCta />
     </div>
@@ -51,4 +98,3 @@ function App() {
 }
 
 export default App;
-

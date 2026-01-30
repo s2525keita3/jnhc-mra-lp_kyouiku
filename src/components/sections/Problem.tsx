@@ -1,51 +1,52 @@
-import { CheckCircle, X } from 'lucide-react';
+import { Users, Clock, HelpCircle, FileWarning, AlertTriangle } from 'lucide-react';
 import { problemData } from '@/content';
+
+const iconMap: Record<string, React.ElementType> = {
+  users: Users,
+  clock: Clock,
+  helpCircle: HelpCircle,
+  fileWarning: FileWarning,
+  alertTriangle: AlertTriangle,
+};
 
 export const Problem = () => {
   return (
-    <section className="py-20 bg-bg-cream">
-      <div className="max-w-6xl mx-auto px-4">
+    <section className="py-20 md:py-28 bg-white">
+      <div className="max-w-4xl mx-auto px-4">
+        {/* セクションタイトル */}
         <div className="text-center mb-12 animate-fade-up">
-          <h2 className="text-2xl md:text-4xl font-bold text-text-primary mb-4">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-text-primary font-heading">
             {problemData.title}
           </h2>
-          <p className="text-text-tertiary mt-4">
-            {problemData.subtitle}
-          </p>
         </div>
         
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          <div className="bg-white rounded-xl shadow-card p-8 border-l-8 border-slate-300 hover-lift animate-fade-up">
-            <div className="flex items-center mb-6">
-              <span className="bg-slate-200 text-slate-600 text-sm font-bold px-3 py-1 rounded-full">{problemData.before.label}</span>
-              <span className="ml-3 text-2xl">😰</span>
-            </div>
-            <ul className="space-y-4">
-              {problemData.before.items.map((item, i) => (
-                <li key={i} className="flex items-start">
-                  <X className="text-red-500 mr-3 flex-shrink-0" />
-                  <span className="text-text-secondary">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          
-          <div className="bg-white rounded-xl shadow-card-hover p-8 border-l-8 border-baum-500 hover-lift animate-fade-up" style={{ animationDelay: '0.2s' }}>
-            <div className="flex items-center mb-6">
-              <span className="gradient-cta text-white text-sm font-bold px-3 py-1 rounded-full">{problemData.after.label}</span>
-              <span className="ml-3 text-2xl">😊</span>
-            </div>
-            <ul className="space-y-4">
-              {problemData.after.items.map((item, i) => (
-                <li key={i} className="flex items-start">
-                  <CheckCircle className="text-green-500 mr-3 flex-shrink-0" />
-                  <span className="text-text-secondary">{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 pt-6 border-t border-baum-200">
-              <p className="text-2xl font-bold text-baum-500">{problemData.after.price}</p>
-            </div>
+        {/* 問題リスト */}
+        <div className="space-y-4 mb-12">
+          {problemData.items.map((item, index) => {
+            const Icon = iconMap[item.icon] || AlertTriangle;
+            return (
+              <div
+                key={index}
+                className="flex items-start gap-4 p-5 bg-bg-cream rounded-xl border border-gray-100 animate-fade-up"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="flex-shrink-0 w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center">
+                  <Icon className="w-5 h-5 text-red-500" />
+                </div>
+                <p className="text-base md:text-lg text-text-secondary leading-relaxed pt-1.5">
+                  {item.text}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+        
+        {/* 結論 */}
+        <div className="text-center animate-fade-up" style={{ animationDelay: '0.5s' }}>
+          <div className="inline-block bg-primary-50 border border-primary-200 rounded-2xl px-8 py-6">
+            <p className="text-lg md:text-xl font-semibold text-primary-700">
+              {problemData.conclusion}
+            </p>
           </div>
         </div>
       </div>

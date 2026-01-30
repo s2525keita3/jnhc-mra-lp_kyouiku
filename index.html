@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>一般社団法人 全国訪問看護経営研究協会 | 有料会員募集</title>
-    <meta name="description" content="訪問看護経営者のための実践型学習プラットフォーム。現役経営者のノウハウ、AI活用、財務管理を体系的に学べます。">
+    <title>訪問看護 新人オンライン教育プログラム | 5日間で"現場に出せる基準"を揃える</title>
+    <meta name="description" content="訪問看護ステーションの新人教育を属人化から外し、事故・クレーム・返戻を未然に防ぐ5日間のオンライン研修。管理者の教育負担を削減し、教育を仕組み化します。">
     <!-- Favicon -->
     <link rel="icon" type="image/webp" href="/favicon.webp">
     <link rel="apple-touch-icon" href="/favicon.webp">
-    <!-- Google Fonts: Noto Sans JP -->
+    <!-- Google Fonts: Noto Sans JP + Zen Kaku Gothic New -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -19,99 +19,75 @@
             theme: {
                 extend: {
                     colors: {
-                        baum: {
-                            50: '#FFF8F0',
-                            100: '#FFF5EB',
-                            200: '#FFE6CC',
-                            300: '#FFD6AD',
-                            400: '#FFB570',
-                            500: '#FF6B00',  // メインカラー
-                            600: '#E55A00',
-                            700: '#CC5000',
-                            800: '#A33F00',
-                            900: '#6B2A00',
+                        // 落ち着いた青緑系（医療・信頼感）
+                        primary: {
+                            50: '#F0F9F7',
+                            100: '#E0F2EE',
+                            200: '#B3E0D6',
+                            300: '#80CCBC',
+                            400: '#4DB3A0',
+                            500: '#2D9A87',  // メインカラー
+                            600: '#258073',
+                            700: '#1D665F',
+                            800: '#154D4A',
+                            900: '#0D3332',
+                        },
+                        // アクセント（CTAなど）
+                        accent: {
+                            50: '#FEF7EC',
+                            100: '#FCEFD9',
+                            200: '#F9DFB3',
+                            300: '#F5C87A',
+                            400: '#F0B04A',
+                            500: '#E89B1C',  // アクセントカラー
+                            600: '#C47F14',
+                            700: '#9A6210',
+                            800: '#70470C',
+                            900: '#462C08',
                         },
                         text: {
-                            primary: '#000000',
-                            secondary: '#333333',
-                            tertiary: '#666666',
-                            light: '#999999',
+                            primary: '#1A1A1A',
+                            secondary: '#404040',
+                            tertiary: '#6B6B6B',
+                            light: '#9A9A9A',
                         },
                         bg: {
                             white: '#FFFFFF',
-                            cream: '#FFF8F0',
-                            'orange-light': '#FFF5EB',
+                            cream: '#FAFAF8',
+                            light: '#F5F7F6',
+                            muted: '#EDF0EF',
                         }
                     },
                     fontFamily: {
-                        sans: ['"Noto Sans JP"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        sans: ['"Zen Kaku Gothic New"', '"Noto Sans JP"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+                        heading: ['"Noto Sans JP"', 'sans-serif'],
                     },
                     boxShadow: {
                         'sm': '0 2px 8px rgba(0, 0, 0, 0.04)',
-                        'md': '0 4px 24px rgba(0, 0, 0, 0.08)',
-                        'lg': '0 12px 40px rgba(0, 0, 0, 0.12)',
-                        'cta': '0 8px 24px rgba(255, 107, 0, 0.3)',
-                        'cta-hover': '0 12px 32px rgba(255, 107, 0, 0.4)',
-                        'card': '0 4px 24px rgba(0, 0, 0, 0.08)',
-                        'card-hover': '0 12px 40px rgba(0, 0, 0, 0.12)',
+                        'md': '0 4px 16px rgba(0, 0, 0, 0.06)',
+                        'lg': '0 8px 32px rgba(0, 0, 0, 0.08)',
+                        'cta': '0 4px 20px rgba(232, 155, 28, 0.25)',
+                        'cta-hover': '0 6px 28px rgba(232, 155, 28, 0.35)',
+                        'card': '0 2px 12px rgba(0, 0, 0, 0.05)',
+                        'card-hover': '0 8px 24px rgba(0, 0, 0, 0.08)',
                     },
                     borderRadius: {
-                        'xl': '24px',
-                        '2xl': '32px',
-                        '3xl': '48px',
-                        'full': '9999px',
+                        'xl': '16px',
+                        '2xl': '24px',
+                        '3xl': '32px',
                     },
                     animation: {
-                        'fade-up': 'fadeUp 0.8s ease-out forwards',
-                        'fade-in': 'fadeIn 1s ease-out forwards',
-                        'slide-in-left': 'slideInLeft 0.6s ease-out forwards',
-                        'slide-in-right': 'slideInRight 0.6s ease-out forwards',
-                        'scale-in': 'scaleIn 0.5s ease-out forwards',
+                        'fade-up': 'fadeUp 0.6s ease-out forwards',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
                     },
                     keyframes: {
                         fadeUp: {
-                            '0%': { 
-                                opacity: '0', 
-                                transform: 'translateY(40px)' 
-                            },
-                            '100%': { 
-                                opacity: '1', 
-                                transform: 'translateY(0)' 
-                            },
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
                         },
                         fadeIn: {
                             '0%': { opacity: '0' },
                             '100%': { opacity: '1' },
-                        },
-                        slideInLeft: {
-                            '0%': { 
-                                opacity: '0', 
-                                transform: 'translateX(-50px)' 
-                            },
-                            '100%': { 
-                                opacity: '1', 
-                                transform: 'translateX(0)' 
-                            },
-                        },
-                        slideInRight: {
-                            '0%': { 
-                                opacity: '0', 
-                                transform: 'translateX(50px)' 
-                            },
-                            '100%': { 
-                                opacity: '1', 
-                                transform: 'translateX(0)' 
-                            },
-                        },
-                        scaleIn: {
-                            '0%': { 
-                                opacity: '0', 
-                                transform: 'scale(0.9)' 
-                            },
-                            '100%': { 
-                                opacity: '1', 
-                                transform: 'scale(1)' 
-                            },
                         },
                     },
                 }
@@ -119,31 +95,43 @@
         }
     </script>
     <style>
-        .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .gradient-bg { background: linear-gradient(180deg, #FFF8F0 0%, #FFFFFF 100%); }
-        .gradient-cta { background: linear-gradient(135deg, #FF6B00 0%, #FF8533 100%); }
-        .gradient-text {
-            background: linear-gradient(135deg, #FF6B00 0%, #FF8533 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .card-glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
         html { scroll-behavior: smooth; }
         
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .gradient-bg { background: linear-gradient(180deg, #F0F9F7 0%, #FFFFFF 100%); }
+        .gradient-cta { background: linear-gradient(135deg, #E89B1C 0%, #F0B04A 100%); }
+        .gradient-primary { background: linear-gradient(135deg, #2D9A87 0%, #4DB3A0 100%); }
         
-        /* ホバーエフェクト */
+        /* 図解用グラデーション */
+        .gradient-cost {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+        }
+        .gradient-benefit {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+        }
+        
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        
+        /* ホバー効果 */
         .hover-lift {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .hover-lift:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* アコーディオン */
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary .chevron { transform: rotate(180deg); }
+        
+        /* セクション間の区切り */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #E5E7EB 50%, transparent 100%);
         }
     </style>
 <script type="importmap">
@@ -158,7 +146,7 @@
 </script>
 <link rel="stylesheet" href="/index.css">
 </head>
-<body class="font-sans text-slate-800 bg-white antialiased">
+<body class="font-sans text-text-primary bg-white antialiased">
     <div id="root"></div>
 <script type="module" src="/index.tsx"></script>
 </body>

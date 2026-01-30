@@ -1,85 +1,72 @@
-// React / Library imports
-import { useMemo } from 'react';
-
-// Components
-import { RichCtaButton } from '@/components/ui/RichCtaButton';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { heroData } from '@/content';
-import { STRIPE_CHECKOUT_URL } from '@/shared/constants';
 
 export const Hero = () => {
-  const titleLines = useMemo(() => heroData.title.split('\n'), []);
-
   return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 gradient-bg text-text-primary overflow-hidden">
-      {/* Abstract Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-10 left-10 w-32 h-32 bg-baum-500 opacity-5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-64 h-64 bg-baum-400 opacity-10 rounded-full blur-3xl"></div>
-      </div>
+    <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 gradient-bg overflow-hidden">
+      {/* 背景装飾 */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-500 opacity-[0.03] rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary-400 opacity-[0.05] rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
-      <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center relative z-10">
-        <div className="space-y-6 md:space-y-8 animate-fade-up">
-          <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm border-2 border-baum-500 text-baum-600 text-xs md:text-sm font-bold px-4 py-2 rounded-full shadow-sm">
-            <span className="w-2 h-2 bg-baum-500 rounded-full animate-pulse"></span>
+      <div className="max-w-4xl mx-auto px-4 relative z-10">
+        <div className="text-center space-y-8 animate-fade-up">
+          {/* バッジ */}
+          <div className="inline-flex items-center gap-2 bg-white border border-primary-200 text-primary-700 text-sm font-medium px-4 py-2 rounded-full shadow-sm">
+            <span className="w-2 h-2 bg-primary-500 rounded-full" />
             {heroData.badge}
           </div>
-          
-          <h1 className="text-4xl md:text-6xl font-bold leading-[1.2] tracking-tight">
-            {titleLines.map((line, i) => (
-              <span key={i} className={i === 0 ? 'text-text-primary' : 'block mt-2 gradient-text'}>
-                {line}
-              </span>
-            ))}
+
+          {/* メインキャッチ */}
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight font-heading text-text-primary">
+            {heroData.catchCopy}
           </h1>
-          
-          <p className="text-base md:text-lg text-text-secondary leading-relaxed whitespace-pre-line">
-            {heroData.subtitle}
-          </p>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 pt-2">
-            {heroData.stats.map((stat, i) => (
-              <div 
-                key={i} 
-                className={`rounded-xl p-4 text-center transition-all duration-300 ${
-                  stat.highlight 
-                    ? 'bg-gradient-to-br from-baum-500 to-baum-600 text-white shadow-cta transform scale-105' 
-                    : 'bg-white border border-baum-100 shadow-card hover:shadow-card-hover hover-lift'
-                }`}
-              >
-                {stat.value && (
-                  <div className={`text-xl md:text-2xl font-bold ${stat.highlight ? 'text-white' : 'text-baum-500'}`}>
-                    {stat.value}{stat.unit && <span className="text-base md:text-lg ml-0.5">{stat.unit}</span>}
-                    {stat.valueSubtext && (
-                      <span className={`text-base md:text-lg ml-1 ${stat.highlight ? 'text-white' : 'text-baum-500'}`}>
-                        {stat.valueSubtext}
-                      </span>
-                    )}
-                  </div>
-                )}
-                <div className={`text-[10px] md:text-xs ${stat.value ? 'mt-1' : 'mt-0'} leading-tight ${stat.highlight ? 'text-white/90' : 'text-text-tertiary'}`}>
-                  {stat.label}
-                </div>
-              </div>
-            ))}
+
+          {/* 商品名・タグライン */}
+          <div className="space-y-3">
+            <p className="text-xl md:text-2xl lg:text-3xl text-primary-600 font-bold">
+              {heroData.productName}
+            </p>
+            <p className="text-base md:text-lg text-primary-600 font-semibold">
+              ― {heroData.tagline} ―
+            </p>
           </div>
 
-          <div className="pt-2 md:pt-4">
-            <RichCtaButton text={heroData.cta.main} subtext={heroData.cta.sub} href={STRIPE_CHECKOUT_URL} />
+          {/* 価格・形式 */}
+          <div className="flex flex-wrap justify-center gap-4 text-sm md:text-base">
+            <div className="bg-white border border-gray-200 px-4 py-2 rounded-lg shadow-sm text-center">
+              <span className="font-bold text-2xl md:text-3xl text-text-primary">{heroData.price}</span>
+              <span className="text-text-tertiary ml-1">{heroData.priceUnit}</span>
+              {heroData.priceNote && (
+                <p className="text-xs text-primary-600 font-medium mt-1">{heroData.priceNote}</p>
+              )}
+            </div>
+            <div className="bg-white border border-gray-200 px-4 py-2 rounded-lg shadow-sm text-center">
+              <span className="text-text-secondary">{heroData.format}</span>
+              {heroData.formatNote && (
+                <p className="text-xs text-primary-600 font-medium mt-1">{heroData.formatNote}</p>
+              )}
+            </div>
           </div>
-        </div>
-        
-        <div className="hidden md:block relative animate-fade-up" style={{ animationDelay: '0.2s' }}>
-          <div className="absolute -inset-4 bg-baum-400 rounded-2xl blur-xl opacity-20"></div>
-          <img 
-            src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-            alt="Dashboard and Team" 
-            className="relative rounded-2xl shadow-lg border-4 border-white object-cover h-96 w-full"
-            loading="eager"
-            fetchPriority="high"
-          />
+
+          {/* CTA */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+            <a
+              href="#contact"
+              className="group gradient-cta text-white font-bold px-8 py-4 rounded-xl shadow-cta hover:shadow-cta-hover transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            >
+              {heroData.cta.primary}
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="#contact"
+              className="group bg-white border-2 border-primary-500 text-primary-600 font-bold px-8 py-4 rounded-xl hover:bg-primary-50 transition-all duration-300 flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-5 h-5" />
+              {heroData.cta.secondary}
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 };
-

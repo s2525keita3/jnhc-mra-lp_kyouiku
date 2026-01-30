@@ -1,37 +1,43 @@
-// React / Library imports
-import { useMemo } from 'react';
-import { HelpCircle } from 'lucide-react';
+import { HelpCircle, ChevronDown } from 'lucide-react';
 import { faqData } from '@/content';
 
 export const FAQ = () => {
-  const faqs = useMemo(() => faqData, []);
-
   return (
-    <section className="py-16 bg-white">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold text-text-primary mb-12 flex justify-center items-center animate-fade-up">
-                <HelpCircle className="mr-3 text-baum-500"/> よくある質問
-            </h2>
-            <div className="space-y-4 text-left">
-                {faqs.map((faq, index) => (
-                  <details key={index} className="group p-5 bg-bg-orange-light rounded-xl border border-baum-100 cursor-pointer transition-all hover:shadow-card animate-fade-up" style={{ animationDelay: `${index * 0.1}s` }}>
-                    <summary className="font-bold text-text-primary list-none flex justify-between items-center text-lg">
-                        {faq.question}
-                        <span className="transition group-open:rotate-180 text-text-tertiary">▼</span>
-                    </summary>
-                    <p className="text-sm text-text-secondary mt-4 pt-4 border-t border-baum-100 leading-relaxed">
-                        {faq.answer}
-                    </p>
-                  </details>
-                ))}
-            </div>
+    <section className="py-20 md:py-28 bg-bg-light">
+      <div className="max-w-3xl mx-auto px-4">
+        {/* セクションタイトル */}
+        <div className="text-center mb-12 animate-fade-up">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-text-primary font-heading flex items-center justify-center gap-3">
+            <HelpCircle className="w-8 h-8 text-primary-500" />
+            よくある質問
+          </h2>
         </div>
+        
+        {/* FAQ一覧 */}
+        <div className="space-y-4">
+          {faqData.map((faq, index) => (
+            <details
+              key={index}
+              className="group bg-white rounded-xl shadow-card overflow-hidden animate-fade-up"
+              style={{ animationDelay: `${index * 0.05}s` }}
+            >
+              <summary className="flex items-center justify-between p-5 md:p-6 cursor-pointer hover:bg-bg-cream transition-colors">
+                <span className="font-semibold text-text-primary pr-4 text-left">
+                  {faq.question}
+                </span>
+                <ChevronDown className="w-5 h-5 text-text-light flex-shrink-0 transition-transform group-open:rotate-180 chevron" />
+              </summary>
+              <div className="px-5 md:px-6 pb-5 md:pb-6">
+                <div className="pt-4 border-t border-gray-100">
+                  <p className="text-text-secondary leading-relaxed text-sm md:text-base">
+                    {faq.answer}
+                  </p>
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };
-
-
-
-
-
-

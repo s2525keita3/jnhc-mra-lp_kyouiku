@@ -1,61 +1,64 @@
-import { CheckCircle, Users, Heart, Bell } from 'lucide-react';
-import { closingData } from '@/content';
-import { RichCtaButton } from '@/components/ui/RichCtaButton';
-import { STRIPE_CHECKOUT_URL } from '@/shared/constants';
-
-const icons = { Users, Heart, Bell };
+import { ArrowRight, MessageCircle, Mail, Phone } from 'lucide-react';
+import { closingData, heroData } from '@/content';
 
 export const Closing = () => {
   return (
-    <section className="py-24 bg-gradient-to-b from-bg-cream via-white to-bg-cream relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5 pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-baum-500 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-baum-400 rounded-full blur-[120px]"></div>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 relative z-10">
-        <div className="text-center mb-8 animate-fade-up">
-          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-6">{closingData.headline}</h2>
-        </div>
-
-        <div className="relative group">
-          <div className="absolute -inset-1 bg-gradient-to-r from-baum-500 via-baum-400 to-baum-500 rounded-2xl blur-xl opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+    <section id="contact" className="py-20 md:py-28 bg-primary-500">
+      <div className="max-w-4xl mx-auto px-4">
+        <div className="text-center animate-fade-up">
+          {/* タイトル */}
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white font-heading whitespace-pre-line leading-tight mb-4">
+            {closingData.title}
+          </h2>
+          <p className="text-primary-100 text-lg mb-10">
+            {closingData.subtitle}
+          </p>
           
-          <div className="relative bg-white rounded-2xl p-8 md:p-12 shadow-[0_20px_60px_rgba(255,107,0,0.2)] border-4 border-baum-500 animate-fade-up">
-            <div className="mb-8">
-              <p className="text-base md:text-lg text-text-secondary leading-relaxed whitespace-pre-line">{closingData.message}</p>
-              
-              <div className="grid md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-baum-100">
-                {closingData.benefits.map((benefit, i) => {
-                  const Icon = icons[benefit.icon as keyof typeof icons] || CheckCircle;
-                  return (
-                    <div key={i} className="flex items-start gap-3">
-                      <div className="w-10 h-10 bg-baum-100 rounded-lg flex items-center justify-center shrink-0">
-                        <Icon className="text-baum-500" size={20} />
-                      </div>
-                      <div>
-                        <p className="text-sm font-bold text-text-primary">{benefit.title}</p>
-                        <p className="text-xs text-text-tertiary">{benefit.subtitle}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+          {/* 価格リマインダー */}
+          <div className="inline-block bg-white/10 backdrop-blur-sm rounded-2xl px-8 py-4 mb-10">
+            <span className="text-white/80 text-sm">研修費用</span>
+            <div className="text-white">
+              <span className="text-4xl md:text-5xl font-bold">{heroData.price}</span>
+              <span className="text-lg ml-1">{heroData.priceUnit}</span>
             </div>
-
-            <div className="max-w-lg mx-auto">
-              <RichCtaButton text={closingData.cta.main} subtext={closingData.cta.sub} href={STRIPE_CHECKOUT_URL} className="w-full" />
-              
-              <div className="mt-6 flex items-center justify-center gap-6 text-xs text-text-tertiary">
-                <div className="flex items-center gap-1">
-                  <CheckCircle size={14} className="text-green-500" />
-                  <span>SSL暗号化</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <CheckCircle size={14} className="text-green-500" />
-                  <span>安全な決済</span>
-                </div>
-              </div>
+          </div>
+          
+          {/* CTA */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <a
+              href="mailto:info@example.com?subject=新人教育プログラムのお申込"
+              className="group gradient-cta text-white font-bold px-8 py-4 rounded-xl shadow-cta hover:shadow-cta-hover transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            >
+              <Mail className="w-5 h-5" />
+              {closingData.cta.primary}
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="mailto:info@example.com?subject=新人教育プログラムのご相談"
+              className="group bg-white text-primary-600 font-bold px-8 py-4 rounded-xl hover:bg-primary-50 transition-all duration-300 flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-5 h-5" />
+              {closingData.cta.secondary}
+            </a>
+          </div>
+          
+          {/* 連絡先情報 */}
+          <div className="border-t border-white/20 pt-8">
+            <p className="text-white font-semibold mb-2">
+              {closingData.contact.organization}
+            </p>
+            <p className="text-primary-100 text-sm mb-4">
+              {closingData.contact.note}
+            </p>
+            <div className="flex flex-wrap justify-center gap-6 text-sm">
+              <a href="mailto:info@example.com" className="text-white/90 hover:text-white flex items-center gap-2 transition-colors">
+                <Mail className="w-4 h-4" />
+                info@example.com
+              </a>
+              <a href="tel:0312345678" className="text-white/90 hover:text-white flex items-center gap-2 transition-colors">
+                <Phone className="w-4 h-4" />
+                03-1234-5678
+              </a>
             </div>
           </div>
         </div>
