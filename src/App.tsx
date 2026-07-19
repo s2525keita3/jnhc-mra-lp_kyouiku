@@ -10,7 +10,9 @@ const Solution = lazy(() => import('@/components/sections').then(m => ({ default
 const ROI = lazy(() => import('@/components/sections').then(m => ({ default: m.ROI })));
 const Curriculum = lazy(() => import('@/components/sections').then(m => ({ default: m.Curriculum })));
 const Features = lazy(() => import('@/components/sections').then(m => ({ default: m.Features })));
-const Testimonials = lazy(() => import('@/components/sections').then(m => ({ default: m.Testimonials })));
+// 実在する受講者の声が用意でき次第、再表示する
+// const Testimonials = lazy(() => import('@/components/sections').then(m => ({ default: m.Testimonials })));
+const Supervisor = lazy(() => import('@/components/sections').then(m => ({ default: m.Supervisor })));
 const TargetAudience = lazy(() => import('@/components/sections').then(m => ({ default: m.TargetAudience })));
 const Flow = lazy(() => import('@/components/sections').then(m => ({ default: m.Flow })));
 const FAQ = lazy(() => import('@/components/sections').then(m => ({ default: m.FAQ })));
@@ -60,9 +62,9 @@ function App() {
           <Features />
         </Suspense>
 
-        {/* 参加者の声 */}
+        {/* 監修者 */}
         <Suspense fallback={<SectionFallback />}>
-          <Testimonials />
+          <Supervisor />
         </Suspense>
 
         {/* 向いている/向いていない */}

@@ -109,7 +109,7 @@ export const curriculumData = {
     method: 'オンライン（Zoom）',
     duration: '5日間 + 1ヶ月フォロー',
     break: '各日1時間ごとに10〜15分休憩',
-    followUp: '研修後1ヶ月間、テキストで質問対応',
+    followUp: 'メールで質問対応（研修後1ヶ月間）',
   },
   note: '※日程・時間はカスタマイズ可能です',
   days: [
@@ -250,7 +250,7 @@ export const flowData = {
     {
       number: 6,
       title: 'フォローアップ',
-      description: '研修後1ヶ月間、テキストで質問対応',
+      description: 'メールで質問対応（研修後1ヶ月間）',
     },
   ],
 };
@@ -320,12 +320,21 @@ export const testimonialsData = {
       comment: '訪問看護の基礎から営業まで、現場で役立つ内容ばかりでした。不安が解消され、現場に出る準備ができました。',
     },
   ],
-  note: '※ 実際の参加者の声に差し替え可能です',
+};
+
+// 監修者
+export const supervisorData = {
+  title: '監修',
+  name: '渋谷 慶太',
+  role: '一般社団法人 全国訪問看護経営研究協会 代表理事',
+  description:
+    '訪問看護ステーションを直営6拠点・年商5億規模で運営しながら、全国50社超のステーション支援を行う。現場経験に基づく「新人が独り立ちできる最低基準」を本研修のカリキュラムに落とし込んでいる。',
 };
 
 export const closingData = {
   title: '教育を"仕組み"にして、\n管理者を本来業務に戻しませんか？',
   subtitle: '新人が増えるほど、外注の合理性は上がります。',
+  tagline: '訪問看護を、想いだけで終わらせない。',
   cta: {
     primary: '日程・申込方法を確認する',
     secondary: '実施時期を相談する',

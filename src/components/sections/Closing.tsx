@@ -10,8 +10,11 @@ export const Closing = () => {
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white font-heading whitespace-pre-line leading-tight mb-4">
             {closingData.title}
           </h2>
-          <p className="text-primary-100 text-lg mb-10">
+          <p className="text-primary-100 text-lg mb-4">
             {closingData.subtitle}
+          </p>
+          <p className="text-white text-xl font-bold mb-10">
+            {closingData.tagline}
           </p>
           
           {/* 価格リマインダー */}
@@ -26,7 +29,7 @@ export const Closing = () => {
           {/* CTA */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <a
-              href="mailto:info@example.com?subject=新人教育プログラムのお申込"
+              href="mailto:info@jnhc-mra.or.jp?subject=新人教育プログラムのお申込"
               className="group gradient-cta text-white font-bold px-8 py-4 rounded-xl shadow-cta hover:shadow-cta-hover transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2"
             >
               <Mail className="w-5 h-5" />
@@ -34,7 +37,7 @@ export const Closing = () => {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-              href="mailto:info@example.com?subject=新人教育プログラムのご相談"
+              href="mailto:info@jnhc-mra.or.jp?subject=新人教育プログラムのご相談"
               className="group bg-white text-primary-600 font-bold px-8 py-4 rounded-xl hover:bg-primary-50 transition-all duration-300 flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-5 h-5" />
@@ -51,13 +54,13 @@ export const Closing = () => {
               {closingData.contact.note}
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm">
-              <a href="mailto:info@example.com" className="text-white/90 hover:text-white flex items-center gap-2 transition-colors">
+              <a href="mailto:info@jnhc-mra.or.jp" className="text-white/90 hover:text-white flex items-center gap-2 transition-colors">
                 <Mail className="w-4 h-4" />
-                info@example.com
+                info@jnhc-mra.or.jp
               </a>
-              <a href="tel:0312345678" className="text-white/90 hover:text-white flex items-center gap-2 transition-colors">
+              <a href="tel:04534510083" className="text-white/90 hover:text-white flex items-center gap-2 transition-colors">
                 <Phone className="w-4 h-4" />
-                03-1234-5678
+                045-3451-0083（受付：平日09:00-18:00）
               </a>
             </div>
           </div>

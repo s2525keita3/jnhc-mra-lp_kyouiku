@@ -1,5 +1,6 @@
 import { Quote } from 'lucide-react';
 import { testimonialsData } from '@/content';
+// NOTE: 実在する受講者の声が用意でき次第、App.tsx でこのセクションを再表示する
 
 export const Testimonials = () => {
     return (
@@ -34,11 +35,6 @@ export const Testimonials = () => {
                         </div>
                     ))}
                 </div>
-
-                {/* 注釈 */}
-                <p className="text-center text-sm text-text-tertiary mt-8">
-                    {testimonialsData.note}
-                </p>
             </div>
         </section>
     );
